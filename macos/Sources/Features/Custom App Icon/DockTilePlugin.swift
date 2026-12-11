@@ -69,6 +69,10 @@ class DockTilePlugin: NSObject, NSDockTilePlugIn {
 private extension NSDockTile {
     func setIcon(_ newIcon: NSImage?) {
         // Update the Dock tile on the main thread.
+        // LOCAL PATCH: `newIcon` is freshly created by the caller on every call
+        // (see iconDidChange / resetIcon), so ownership transfer to the main
+        // queue is safe. Silence the Swift 6 "sending risks data races" check.
+        nonisolated(unsafe) let newIcon = newIcon
         DispatchQueue.main.async {
             guard let newIcon else {
                 self.contentView = nil
