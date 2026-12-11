@@ -2,20 +2,24 @@ name: Build Ghostty macOS (swap_split)
 on:
   workflow_dispatch:
   push:
-    branches: [swap-split]
+    branches: [swap-split, swap-split-14]
 
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15]
+        os: [macos-14]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+        run: |
+          for x in Xcode_16.4 Xcode_16.2 Xcode; do
+            if [ -d "/Applications/$x.app" ]; then sudo xcode-select -s "/Applications/$x.app/Contents/Developer"; break; fi
+          done
+          xcodebuild -version
 
       - name: Ensure Metal Toolchain (Xcode 26+ ships it as a component)
         run: |
