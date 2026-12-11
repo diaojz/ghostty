@@ -392,6 +392,7 @@ pub const Action = union(Key) {
         move_tab,
         goto_tab,
         goto_split,
+        swap_split,
         goto_window,
         resize_split,
         equalize_splits,
@@ -446,7 +447,6 @@ pub const Action = union(Key) {
         move_tab_to_new_window,
         resize_window,
         set_window_theme,
-        swap_split,
 
         test "ghostty.h Action.Key" {
             try lib.checkGhosttyHEnum(Key, "GHOSTTY_ACTION_");

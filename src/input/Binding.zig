@@ -1467,6 +1467,7 @@ pub const Action = union(enum) {
             .deactivate_all_key_tables,
             .end_key_sequence,
             .crash,
+            .swap_split,
             => .surface,
 
             // These are less obvious surface actions. They're surface
