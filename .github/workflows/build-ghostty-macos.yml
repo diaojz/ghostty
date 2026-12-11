@@ -1,0 +1,50 @@
+name: Build Ghostty macOS (swap_split)
+on:
+  workflow_dispatch:
+  push:
+    branches: [swap-split]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Ensure Metal Toolchain (Xcode 26+ ships it as a component)
+        run: |
+          if ! xcrun -sdk macosx metal --version >/dev/null 2>&1; then
+            xcodebuild -downloadComponent MetalToolchain || true
+          fi
+          xcrun -sdk macosx metal --version || echo "metal still missing"
+
+      - name: Setup Zig
+        run: |
+          ZIG_VER=$(grep -m1 minimum_zig_version build.zig.zon | sed -E 's/.*"([0-9.]+)".*/\1/')
+          curl -fsSL "https://ziglang.org/download/${ZIG_VER}/zig-aarch64-macos-${ZIG_VER}.tar.xz" -o zig.tar.xz
+          tar xf zig.tar.xz
+          echo "$PWD/zig-aarch64-macos-${ZIG_VER}" >> "$GITHUB_PATH"
+          echo "zig ${ZIG_VER}"
+
+      - name: Build
+        run: zig build -Doptimize=ReleaseFast
+
+      - name: Locate app bundle
+        id: find
+        run: |
+          APP=$(find zig-out -maxdepth 4 -name Ghostty.app -type d | head -1)
+          echo "app=$APP" >> "$GITHUB_OUTPUT"
+          echo "found: $APP"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ghostty-macos-${{ matrix.os }}
+          path: ${{ steps.find.outputs.app }}
+          if-no-files-found: error

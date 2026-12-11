@@ -1,0 +1,9 @@
+diff a/include/ghostty.h b/include/ghostty.h	(rejected hunks)
+@@ -949,6 +949,7 @@ typedef enum {
+   GHOSTTY_ACTION_SEARCH_SELECTED,
+   GHOSTTY_ACTION_READONLY,
+   GHOSTTY_ACTION_COPY_TITLE_TO_CLIPBOARD,
++  GHOSTTY_ACTION_SWAP_SPLIT,
+ } ghostty_action_tag_e;
+ 
+ typedef union {

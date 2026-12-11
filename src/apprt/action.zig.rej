@@ -1,0 +1,9 @@
+diff a/src/apprt/action.zig b/src/apprt/action.zig	(rejected hunks)
+@@ -410,6 +416,7 @@ pub const Action = union(Key) {
+         search_selected,
+         readonly,
+         copy_title_to_clipboard,
++        swap_split,
+ 
+         test "ghostty.h Action.Key" {
+             try lib.checkGhosttyHEnum(Key, "GHOSTTY_ACTION_");
