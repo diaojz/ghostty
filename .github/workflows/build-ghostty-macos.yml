@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15]
+        os: [macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -49,11 +49,11 @@ jobs:
           path: ${{ steps.find.outputs.app }}
           if-no-files-found: error
 
-  diag:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
-      - run: |
-          cd macos
-          xcodebuild -project Ghostty.xcodeproj -target DockTilePlugin -configuration ReleaseLocal build 2>&1 | grep -E "error:" | sort -u | head -30 || true
+#   diag:
+#     runs-on: macos-15
+#     steps:
+#       - uses: actions/checkout@v4
+#       - run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+#       - run: |
+#           cd macos
+#           xcodebuild -project Ghostty.xcodeproj -target DockTilePlugin -configuration ReleaseLocal build 2>&1 | grep -E "error:" | sort -u | head -30 || true
